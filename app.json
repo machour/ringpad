@@ -15,7 +15,7 @@
       "allowBackup": false,
       "adaptiveIcon": {
         "foregroundImage": "./assets/foreground.png",
-        "backgroundColor": "#101318"
+        "backgroundColor": "#17191e"
       },
       "blockedPermissions": [
         "android.permission.READ_EXTERNAL_STORAGE",
@@ -29,7 +29,7 @@
     "splash": {
       "image": "./assets/icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#101318"
+      "backgroundColor": "#17191e"
     }
   }
 }
