@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "Pocket TV",
+    "slug": "pocket-tv",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#101114",
+    "android": {
+      "package": "tn.machour.pockettv",
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE"
+      ]
+    }
+  }
+}

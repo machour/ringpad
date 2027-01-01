@@ -1,0 +1,9 @@
+allprojects { p ->
+  ['com.android.application','com.android.library'].each { plugin ->
+    p.plugins.withId(plugin) {
+      p.androidComponents.finalizeDsl { dsl ->
+        dsl.defaultConfig.externalNativeBuild.cmake.arguments.addAll(['-DCMAKE_JOB_POOLS=limited=2','-DCMAKE_JOB_POOL_COMPILE=limited','-DCMAKE_JOB_POOL_LINK=limited','-DCMAKE_SHARED_LINKER_FLAGS=-Wl,--threads=1'])
+      }
+    }
+  }
+}

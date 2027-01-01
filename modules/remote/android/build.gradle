@@ -1,0 +1,6 @@
+apply plugin: 'com.android.library'
+apply plugin: 'expo-module-gradle-plugin'
+group = 'tn.pocket.remote'
+version = '1.0.0'
+android { namespace 'tn.pocket.remote' }
+android.defaultConfig { versionCode 1; versionName '1.0.0' }
