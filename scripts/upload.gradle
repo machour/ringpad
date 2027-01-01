@@ -1,0 +1,14 @@
+// Apply alongside limits.gradle only when building a Play bundle.
+allprojects { p ->
+    p.plugins.withId('com.android.application') {
+        p.androidComponents.finalizeDsl { dsl ->
+            def dir = new File(System.getProperty('user.home'), '.android/ringpad-upload')
+            def upload = dsl.signingConfigs.create('ringpadUpload')
+            upload.storeFile = new File(dir, 'upload.p12')
+            upload.storePassword = new File(dir, 'password').text.trim()
+            upload.keyAlias = 'ringpad'
+            upload.keyPassword = upload.storePassword
+            dsl.buildTypes.getByName('release').signingConfig = upload
+        }
+    }
+}

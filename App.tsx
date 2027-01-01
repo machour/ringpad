@@ -2,6 +2,7 @@ import './global.css';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   AppState,
+  Linking,
   Modal,
   ScrollView,
   StatusBar,
@@ -59,15 +60,17 @@ declare class Remote extends NativeModule<{
   send(command: string): void;
 }
 const remote = requireOptionalNativeModule<Remote>('PocketRemote');
+const fr = Intl.DateTimeFormat().resolvedOptions().locale.startsWith('fr');
+const tr = (f: string, e: string) => (fr ? f : e);
 const labels = {
-  offline: 'Choisir une TV',
-  connecting: 'Connexion…',
-  code: 'Appairage',
-  ready: 'Connectée',
-  tls: 'Authentification',
-  disconnected: 'Déconnectée',
-  error: 'TV inaccessible',
-  invalid: 'Code refusé',
+  offline: tr('Choisir une TV', 'Choose TV'),
+  connecting: tr('Connexion…', 'Connecting…'),
+  code: tr('Appairage', 'Pairing'),
+  ready: tr('Connectée', 'Connected'),
+  tls: tr('Authentification', 'Authentication'),
+  disconnected: tr('Déconnectée', 'Disconnected'),
+  error: tr('TV inaccessible', 'TV unreachable'),
+  invalid: tr('Code refusé', 'Invalid code'),
 };
 const row = 'w-full flex-row items-center justify-between';
 const surface =
@@ -85,6 +88,7 @@ function Controller() {
   const [state, setState] = useState<State>('offline');
   const [picker, setPicker] = useState(!host && !!remote);
   const [devices, setDevices] = useState<Device[]>([]);
+  const [help, setHelp] = useState(false);
   const [code, setCode] = useState('');
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
   function stop() {
@@ -101,6 +105,7 @@ function Controller() {
   useEffect(() => {
     const status = remote?.addListener('state', ({ value }) => {
       setState(value);
+      if (value === 'ready') setHelp(false);
       setPicker(value !== 'ready');
     });
     const found = remote?.addListener('device', (device) => {
@@ -138,6 +143,10 @@ function Controller() {
     return () => remote?.stopScan();
   }, [picker, state]);
   function dismiss() {
+    if (help) {
+      setHelp(false);
+      return;
+    }
     if (state === 'connecting' || state === 'code') {
       remote?.close();
       setState('offline');
@@ -209,9 +218,9 @@ function Controller() {
           }}
         >
           <View className={row}>
-            {key('Marche ou veille', Power, 26)}
+            {key(tr('Marche ou veille', 'Power'), Power, 26)}
             <Button
-              className="h-14 rounded-full bg-transparent px-3 active:bg-zinc-800"
+              className="h-14 min-w-0 flex-1 rounded-full bg-transparent px-2 active:bg-zinc-800"
               onPress={() => setPicker(true)}
             >
               <View
@@ -222,12 +231,15 @@ function Controller() {
                   backgroundColor: state === 'ready' ? '#69dcab' : '#9598a2',
                 }}
               />
-              <Text className="text-base font-semibold text-white">
-                {state === 'ready' ? 'Mi Box' : labels[state]}
+              <Text
+                numberOfLines={1}
+                className="shrink text-base font-semibold text-white"
+              >
+                {state === 'ready' ? 'Android TV' : labels[state]}
               </Text>
               <ChevronDown size={17} color="#a3a5ad" />
             </Button>
-            {key('Réglages', Settings, 176)}
+            {key(tr('Réglages', 'Settings'), Settings, 176)}
           </View>
           <View
             style={{
@@ -243,11 +255,18 @@ function Controller() {
               elevation: 6,
             }}
           >
-            {key('Haut', ChevronUp, 19, true, dial * 0.29, true)}
+            {key(tr('Haut', 'Up'), ChevronUp, 19, true, dial * 0.29, true)}
             <View className={row}>
-              {key('Gauche', ChevronLeft, 21, true, dial * 0.29, true)}
+              {key(
+                tr('Gauche', 'Left'),
+                ChevronLeft,
+                21,
+                true,
+                dial * 0.29,
+                true,
+              )}
               <Button
-                accessibilityLabel="Valider"
+                accessibilityLabel={tr('Valider', 'Confirm')}
                 className="rounded-full border-[5px] border-[#131418] bg-[#383b43] p-0 active:bg-zinc-600"
                 style={{ width: dial * 0.41, height: dial * 0.41 }}
                 onPress={() => send(23)}
@@ -256,23 +275,44 @@ function Controller() {
                   OK
                 </Text>
               </Button>
-              {key('Droite', ChevronRight, 22, true, dial * 0.29, true)}
+              {key(
+                tr('Droite', 'Right'),
+                ChevronRight,
+                22,
+                true,
+                dial * 0.29,
+                true,
+              )}
             </View>
-            {key('Bas', ChevronDown, 20, true, dial * 0.29, true)}
+            {key(tr('Bas', 'Down'), ChevronDown, 20, true, dial * 0.29, true)}
           </View>
           <View className={row} style={{ paddingHorizontal: w * 0.055 }}>
-            {key('Retour', ArrowLeft, 4)}
-            {key('Accueil', House, 3)}
-            {key('Applications', LayoutGrid, 284)}
+            {key(tr('Retour', 'Back'), ArrowLeft, 4)}
+            {key(tr('Accueil', 'Home'), House, 3)}
+            {key(tr('Applications', 'Apps'), LayoutGrid, 284)}
           </View>
           <View className={row}>
-            {key('Couper ou rétablir le son', VolumeX, 164)}
+            {key(tr('Couper ou rétablir le son', 'Toggle mute'), VolumeX, 164)}
             <View className="flex-row items-center rounded-full bg-[#282a30]">
-              {key('Baisser le volume', Minus, 25, true, size, true)}
+              {key(
+                tr('Baisser le volume', 'Volume down'),
+                Minus,
+                25,
+                true,
+                size,
+                true,
+              )}
               <Text className="text-xs font-bold text-zinc-400">VOL</Text>
-              {key('Monter le volume', Plus, 24, true, size, true)}
+              {key(
+                tr('Monter le volume', 'Volume up'),
+                Plus,
+                24,
+                true,
+                size,
+                true,
+              )}
             </View>
-            {key('Lecture ou pause', Play, 85)}
+            {key(tr('Lecture ou pause', 'Play or pause'), Play, 85)}
           </View>
           <View className={row}>
             <Button
@@ -313,100 +353,204 @@ function Controller() {
             style={{ paddingBottom: Math.max(32, inset.bottom + 16) }}
           >
             <View className={row}>
-              <Text className="text-xl font-semibold text-white">
-                {pairing
-                  ? 'Code de la TV'
-                  : busy
-                    ? 'Connexion…'
-                    : 'Connecter une TV'}
+              <Text className="shrink text-xl font-semibold text-white">
+                {help
+                  ? tr('Bien démarrer', 'Getting started')
+                  : pairing
+                    ? tr('Code de la TV', 'TV code')
+                    : busy
+                      ? tr('Connexion…', 'Connecting…')
+                      : tr('Connecter une TV', 'Connect a TV')}
               </Text>
               <Button
-                accessibilityLabel="Fermer"
+                accessibilityLabel={tr('Fermer', 'Close')}
                 className={surface + ' h-12 w-12'}
                 onPress={dismiss}
               >
                 <X color={white} />
               </Button>
             </View>
-            <Text className="text-zinc-300">
-              {!remote
-                ? 'La connexion nécessite la version Android compilée.'
-                : pairing
-                  ? 'Saisis les six caractères affichés sur la télé.'
-                  : state === 'invalid'
-                    ? 'Code refusé ou expiré. Relance l’appairage.'
-                    : state === 'tls'
-                      ? 'Échec de l’authentification avec la TV. Relance l’appairage.'
-                      : state === 'disconnected'
-                        ? 'La connexion avec la TV a été interrompue. Réessaie.'
-                        : state === 'error'
-                          ? 'Box inaccessible. Vérifie son adresse et le Wi-Fi.'
-                          : busy
-                            ? host
-                            : 'Le téléphone et la box doivent être sur le même Wi-Fi.'}
-            </Text>
-            {!!remote &&
-              !busy &&
-              (pairing ? (
-                <>
-                  <Input
-                    autoFocus
-                    className="h-14 border-zinc-600 text-center text-xl tracking-widest text-white"
-                    autoCapitalize="characters"
-                    autoCorrect={false}
-                    value={code}
-                    maxLength={6}
-                    onChangeText={(s) =>
-                      setCode(s.toUpperCase().replace(/[^A-F0-9]/g, ''))
-                    }
-                  />
-                  <Button
-                    className="h-12 bg-white"
-                    disabled={code.length !== 6}
-                    onPress={() => {
-                      setState('connecting');
-                      remote.confirm(code);
-                    }}
-                  >
-                    <Text className="text-black">Valider</Text>
-                  </Button>
-                </>
-              ) : (
-                <>
-                  {devices.map((d) => (
-                    <Button
-                      key={d.host}
-                      className="h-14 justify-start bg-zinc-800"
-                      onPress={() => connect(d.host)}
-                    >
-                      <Tv color={white} />
-                      <Text className="text-white">{d.name}</Text>
-                    </Button>
+            {help ? (
+              <>
+                {[
+                  tr(
+                    'Allume ta TV ou ta box Android TV. Connecte ton téléphone au même réseau Wi-Fi.',
+                    'Turn on your Android TV or box. Connect your phone to the same Wi-Fi network.',
+                  ),
+                  tr(
+                    'Choisis ta TV dans la liste. Si elle n’apparaît pas, saisis son adresse IP dans Ringpad.',
+                    'Select your TV. If it isn’t listed, enter its IP address in Ringpad.',
+                  ),
+                  tr(
+                    'Recopie le code de six caractères affiché sur la télé. Ringpad se reconnectera automatiquement.',
+                    'Enter the six characters shown on your TV. Ringpad will reconnect automatically.',
+                  ),
+                ].map((step, i) => (
+                  <View key={i} className="flex-row gap-4">
+                    <Text className="text-lg font-bold text-[#74ebbc]">
+                      {i + 1}
+                    </Text>
+                    <Text className="flex-1 text-base leading-6 text-zinc-100">
+                      {step}
+                    </Text>
+                  </View>
+                ))}
+                <Text className="text-sm text-zinc-400">
+                  {tr(
+                    'Ringpad garde les données d’appairage sur ce téléphone. Aucun compte, aucune pub.',
+                    'Pairing data stays on this phone. No accounts or ads.',
+                  )}
+                </Text>
+                <Button
+                  className="h-12 bg-white"
+                  onPress={() => setHelp(false)}
+                >
+                  <Text className="text-black">
+                    {tr('Choisir une TV', 'Choose TV')}
+                  </Text>
+                </Button>
+              </>
+            ) : (
+              <>
+                <Text className="text-zinc-300">
+                  {!remote
+                    ? tr(
+                        'La connexion nécessite la version Android compilée.',
+                        'Connecting requires the Android build.',
+                      )
+                    : pairing
+                      ? tr(
+                          'Saisis les six caractères affichés sur la télé.',
+                          'Enter the six characters on your TV.',
+                        )
+                      : state === 'invalid'
+                        ? tr(
+                            'Code refusé ou expiré. Relance l’appairage.',
+                            'Invalid or expired code. Pair again.',
+                          )
+                        : state === 'tls'
+                          ? tr(
+                              'Échec de l’authentification avec la TV. Relance l’appairage.',
+                              'TV authentication failed. Pair again.',
+                            )
+                          : state === 'disconnected'
+                            ? tr(
+                                'La connexion avec la TV a été interrompue. Réessaie.',
+                                'TV disconnected. Try again.',
+                              )
+                            : state === 'error'
+                              ? tr(
+                                  'Box inaccessible. Vérifie son adresse et le Wi-Fi.',
+                                  'Check the TV address and Wi-Fi.',
+                                )
+                              : busy
+                                ? host
+                                : tr(
+                                    'Le téléphone et la box doivent être sur le même Wi-Fi.',
+                                    'Connect your phone and TV to the same Wi-Fi network.',
+                                  )}
+                </Text>
+                {!!remote &&
+                  !busy &&
+                  (pairing ? (
+                    <>
+                      <Input
+                        autoFocus
+                        className="h-14 border-zinc-600 text-center text-xl tracking-widest text-white"
+                        autoCapitalize="characters"
+                        autoCorrect={false}
+                        value={code}
+                        maxLength={6}
+                        onChangeText={(s) =>
+                          setCode(s.toUpperCase().replace(/[^A-F0-9]/g, ''))
+                        }
+                      />
+                      <Button
+                        className="h-12 bg-white"
+                        disabled={code.length !== 6}
+                        onPress={() => {
+                          setState('connecting');
+                          remote.confirm(code);
+                        }}
+                      >
+                        <Text className="text-black">
+                          {tr('Valider', 'Confirm')}
+                        </Text>
+                      </Button>
+                    </>
+                  ) : (
+                    <>
+                      {devices.map((d) => (
+                        <Button
+                          key={d.host}
+                          className="h-14 justify-start bg-zinc-800"
+                          onPress={() => connect(d.host)}
+                        >
+                          <Tv color={white} />
+                          <Text className="text-white">{d.name}</Text>
+                        </Button>
+                      ))}
+                      <Input
+                        className="h-12 border-zinc-600 text-white"
+                        placeholder={tr(
+                          'Adresse IP de la box',
+                          'TV IP address',
+                        )}
+                        placeholderTextColor="#aaa"
+                        keyboardType="numbers-and-punctuation"
+                        value={host}
+                        onChangeText={(value) =>
+                          setHost(value.replace(/,/g, '.'))
+                        }
+                      />
+                      <Button
+                        className="h-12 bg-white"
+                        disabled={!valid}
+                        onPress={() => connect(host)}
+                      >
+                        <Text className="text-black">
+                          {tr('Connexion', 'Connect')}
+                        </Text>
+                      </Button>
+                      <Button
+                        className="h-12 bg-zinc-800"
+                        disabled={!valid}
+                        onPress={() => connect(host, true)}
+                      >
+                        <Text className="text-white">
+                          {tr('Nouvel appairage', 'Pair again')}
+                        </Text>
+                      </Button>
+                    </>
                   ))}
-                  <Input
-                    className="h-12 border-zinc-600 text-white"
-                    placeholder="Adresse IP de la box"
-                    placeholderTextColor="#aaa"
-                    keyboardType="decimal-pad"
-                    value={host}
-                    onChangeText={setHost}
-                  />
+                {!busy && !pairing && (
                   <Button
-                    className="h-12 bg-white"
-                    disabled={!valid}
-                    onPress={() => connect(host)}
+                    variant="ghost"
+                    className="h-12"
+                    onPress={() => setHelp(true)}
                   >
-                    <Text className="text-black">Connexion</Text>
+                    <Text className="text-[#74ebbc]">
+                      {tr('Guide de connexion', 'Setup guide')}
+                    </Text>
                   </Button>
-                  <Button
-                    className="h-12 bg-zinc-800"
-                    disabled={!valid}
-                    onPress={() => connect(host, true)}
-                  >
-                    <Text className="text-white">Nouvel appairage</Text>
-                  </Button>
-                </>
-              ))}
+                )}
+              </>
+            )}
+            {!busy && !pairing && (
+              <Button
+                variant="ghost"
+                className="h-12"
+                onPress={() =>
+                  Linking.openURL(
+                    'https://github.com/machour/ringpad/blob/main/PRIVACY.md',
+                  )
+                }
+              >
+                <Text className="text-sm text-zinc-400">
+                  {tr('Confidentialité', 'Privacy policy')}
+                </Text>
+              </Button>
+            )}
           </View>
         </ScrollView>
       </Modal>

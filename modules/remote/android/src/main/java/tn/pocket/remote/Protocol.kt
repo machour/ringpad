@@ -113,7 +113,7 @@ class Protocol : Closeable {
         require(reply[2] == 200 && reply.containsKey(ack))
     }
     fun begin() {
-        exchange(10,field(1,"atvremote")+field(2,"Pocket TV"),11)
+        exchange(10,field(1,"atvremote")+field(2,"Ringpad"),11)
         val format = field(1,field(1,3)+field(2,6))
         exchange(20,format+field(3,1),20)
         exchange(30,format+field(2,1),31)
