@@ -1,0 +1,75 @@
+en-US en-GB en-CA en-AU en-IN en-SG en-ZA|Wi-Fi remote for Android TV|Install, Pair, Use. No BS, no ads, no nothing.
+fr-FR fr-CA|Télécommande Wi-Fi pour Android TV|Installe. Associe. Utilise. Pas de blabla, pas de pub, rien de plus.
+ar|جهاز تحكم عن بُعد لتلفزيون Android TV عبر Wi-Fi|ثبّت التطبيق. أقرِن الجهاز. تحكّم. بلا تعقيد، بلا إعلانات، بلا إضافات.
+af|Wi-Fi-afstandbeheer vir Android TV|Installeer. Koppel. Gebruik. Geen nonsens, geen advertensies, niks ekstra nie.
+sq|Telekomandë me Wi-Fi për Android TV|Instaloje. Çiftoje. Përdore. Pa broçkulla, pa reklama, asgjë tjetër.
+am|የAndroid TV የWi-Fi መቆጣጠሪያ|ይጫኑ። ያጣምሩ። ይጠቀሙ። ውስብስብነት የለም፣ ማስታወቂያ የለም፣ ምንም ተጨማሪ ነገር የለም።
+hy-AM|Android TV-ի Wi-Fi հեռակառավարման վահանակ|Տեղադրիր։ Զուգակցիր։ Օգտագործիր։ Առանց ավելորդությունների, առանց գովազդի։ Վերջ։
+az-AZ|Android TV üçün Wi-Fi pultu|Quraşdır. Qoşalaşdır. İstifadə et. Nə boş söhbət, nə reklam, nə də əlavə bir şey.
+bn-BD|Android TV-র জন্য ওয়াই-ফাই রিমোট|ইনস্টল করুন। পেয়ার করুন। ব্যবহার করুন। ঝামেলা নেই, বিজ্ঞাপন নেই, বাড়তি কিছুই নেই।
+eu-ES|Android TVrako Wi-Fi urrutiko agintea|Instalatu. Parekatu. Erabili. Txorakeriarik gabe, iragarkirik gabe, besterik gabe.
+be|Пульт Wi-Fi для Android TV|Усталюй. Спалучы. Карыстайся. Без лухты, без рэкламы, нічога лішняга.
+bg|Wi-Fi дистанционно за Android TV|Инсталирай. Сдвои. Използвай. Без глупости, без реклами, нищо излишно.
+my-MM|Android TV အတွက် Wi-Fi အဝေးထိန်း|ထည့်သွင်းပါ။ တွဲချိတ်ပါ။ သုံးပါ။ ရှုပ်ထွေးမှုမရှိ၊ ကြော်ငြာမရှိ၊ အပိုဘာမှမရှိပါ။
+ca|Comandament Wi-Fi per a Android TV|Instal·la. Vincula. Fes-lo servir. Sense romanços, sense anuncis, sense res més.
+zh-HK|Android TV Wi-Fi 遙控器|安裝、配對、即用。冇廢話，冇廣告，冇多餘嘢。
+zh-CN|适用于 Android TV 的 Wi-Fi 遥控器|安装，配对，开用。没废话，没广告，没有多余的东西。
+zh-TW|Android TV 的 Wi-Fi 遙控器|安裝、配對、開始使用。沒廢話、沒廣告、沒有多餘的東西。
+hr|Wi-Fi daljinski upravljač za Android TV|Instaliraj. Upari. Koristi. Bez gluposti, bez oglasa, bez ičega suvišnog.
+cs-CZ|Wi-Fi ovladač pro Android TV|Nainstaluj. Spáruj. Používej. Žádné nesmysly, žádné reklamy, nic navíc.
+da-DK|Wi-Fi-fjernbetjening til Android TV|Installer. Par. Brug. Intet bøvl, ingen reklamer, intet overflødigt.
+nl-NL|Wifi-afstandsbediening voor Android TV|Installeer. Koppel. Gebruik. Geen gedoe, geen advertenties, verder niks.
+et|Wi-Fi kaugjuhtimispult Android TV jaoks|Paigalda. Seo. Kasuta. Ei jama, ei reklaame, ei midagi üleliigset.
+fil|Wi-Fi remote para sa Android TV|I-install. Ipares. Gamitin. Walang kalokohan, walang ad, walang kung ano-ano.
+fi-FI|Wi-Fi-kaukosäädin Android TV:lle|Asenna. Muodosta laitepari. Käytä. Ei säätöä, ei mainoksia, ei mitään ylimääräistä.
+gl-ES|Mando a distancia por Wi-Fi para Android TV|Instala. Vincula. Usa. Sen parvadas, sen anuncios, sen nada máis.
+ka-GE|Android TV-ის Wi-Fi პულტი|დააყენე. დააწყვილე. გამოიყენე. სისულელეების გარეშე, რეკლამების გარეშე, არაფერი ზედმეტი.
+de-DE|WLAN-Fernbedienung für Android TV|Installieren. Koppeln. Loslegen. Kein Quatsch, keine Werbung, kein Schnickschnack.
+el-GR|Τηλεχειριστήριο Wi-Fi για Android TV|Εγκατάσταση. Σύζευξη. Χρήση. Χωρίς ανοησίες, χωρίς διαφημίσεις, χωρίς περιττά.
+gu|Android TV માટે Wi-Fi રિમોટ|ઇન્સ્ટૉલ કરો. જોડી બનાવો. ઉપયોગ કરો. કોઈ માથાકૂટ નહીં, કોઈ જાહેરાત નહીં, બીજું કંઈ નહીં.
+iw-IL|שלט Wi-Fi עבור Android TV|מתקינים. מצמדים. משתמשים. בלי שטויות, בלי פרסומות, בלי שום דבר מיותר.
+hi-IN|Android TV के लिए वाई-फ़ाई रिमोट|इंस्टॉल करें। पेयर करें। इस्तेमाल करें। न झंझट, न विज्ञापन, न कुछ फ़ालतू।
+hu-HU|Wi-Fi-s távirányító Android TV-hez|Telepítsd. Párosítsd. Használd. Semmi macera, semmi reklám, semmi felesleges.
+is-IS|Wi-Fi-fjarstýring fyrir Android TV|Settu upp. Paraðu. Notaðu. Ekkert bull, engar auglýsingar, ekkert óþarft.
+id|Remote Wi-Fi untuk Android TV|Instal. Sambungkan. Gunakan. Tanpa basa-basi, tanpa iklan, tanpa embel-embel.
+it-IT|Telecomando Wi-Fi per Android TV|Installa. Abbina. Usa. Niente storie, niente pubblicità, niente di superfluo.
+ja-JP|Android TV 用 Wi-Fi リモコン|インストール、ペア設定、すぐ使える。面倒な手順も、広告も、余計なものもなし。
+kn-IN|Android TV ಗಾಗಿ ವೈ-ಫೈ ರಿಮೋಟ್|ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ. ಜೋಡಿಸಿ. ಬಳಸಿ. ಕಿರಿಕಿರಿ ಇಲ್ಲ, ಜಾಹೀರಾತು ಇಲ್ಲ, ಹೆಚ್ಚುವರಿಯಾಗಿ ಏನೂ ಇಲ್ಲ.
+kk|Android TV үшін Wi-Fi пульті|Орнат. Жұптастыр. Қолдан. Әуресіз, жарнамасыз, артық ештеңе жоқ.
+km-KH|ឧបករណ៍បញ្ជា Android TV តាម Wi-Fi|ដំឡើង។ ផ្គូផ្គង។ ប្រើប្រាស់។ គ្មានការរំខាន គ្មានពាណិជ្ជកម្ម គ្មានអ្វីលើស។
+ko-KR|Android TV용 Wi-Fi 리모컨|설치하고 페어링한 뒤 바로 사용하세요. 번거로움도, 광고도, 군더더기도 없습니다.
+ky-KG|Android TV үчүн Wi-Fi пульту|Орнот. Жупташтыр. Колдон. Түйшүк жок, жарнама жок, ашыкча эч нерсе жок.
+lo-LA|ຣີໂໝດ Wi-Fi ສຳລັບ Android TV|ຕິດຕັ້ງ. ຈັບຄູ່. ໃຊ້ງານ. ບໍ່ຍຸ່ງຍາກ, ບໍ່ມີໂຄສະນາ, ບໍ່ມີຫຍັງເກີນຈຳເປັນ.
+lv|Wi-Fi tālvadības pults Android TV ierīcēm|Instalē. Savieno pārī. Lieto. Bez muļķībām, bez reklāmām, nekā lieka.
+lt|„Android TV“ nuotolinio valdymo pultas per „Wi-Fi“|Įdiek. Susiek. Naudok. Jokių nesąmonių, jokių reklamų, nieko nereikalingo.
+mk-MK|Wi-Fi далечински управувач за Android TV|Инсталирај. Спари. Користи. Без глупости, без реклами, ништо непотребно.
+ms-MY ms|Alat kawalan jauh Wi-Fi untuk Android TV|Pasang. Gandingkan. Gunakan. Tiada kerenah, tiada iklan, tiada yang berlebihan.
+ml-IN|Android TV-ക്കുള്ള വൈഫൈ റിമോട്ട്|ഇൻസ്റ്റാൾ ചെയ്യൂ. ജോടിയാക്കൂ. ഉപയോഗിക്കൂ. ബുദ്ധിമുട്ടില്ല, പരസ്യങ്ങളില്ല, അധികമായി ഒന്നുമില്ല.
+mr-IN|Android TV साठी वाय-फाय रिमोट|इंस्टॉल करा. पेअर करा. वापरा. कटकट नाही, जाहिराती नाहीत, उगाच काहीही नाही.
+mn-MN|Android TV-д зориулсан Wi-Fi удирдлага|Суулга. Хослуул. Ашигла. Төвөггүй, зар сурталчилгаагүй, илүү дутуу юмгүй.
+ne-NP|Android TV का लागि वाइफाइ रिमोट|इन्स्टल गर्नुहोस्। जोडा मिलाउनुहोस्। चलाउनुहोस्। न झन्झट, न विज्ञापन, न त अरू केही।
+no-NO|Wi-Fi-fjernkontroll for Android TV|Installer. Koble sammen. Bruk. Ikke noe tull, ingen reklame, ingenting ekstra.
+fa fa-AE fa-IR|کنترل از راه دور Android TV با وای‌فای|نصب کن. جفت کن. استفاده کن. بدون دردسر، بدون تبلیغ، بدون هیچ چیز اضافه.
+fa-AF|کنترول از راه دور Android TV از طریق وای‌فای|نصب کنید. جفت کنید. استفاده کنید. بدون دردسر، بدون اعلان تجارتی، بدون چیز اضافی.
+pl-PL|Pilot Wi-Fi do Android TV|Zainstaluj. Sparuj. Używaj. Bez bzdur, bez reklam, bez zbędnych dodatków.
+pt-BR|Controle remoto Wi-Fi para Android TV|Instale. Pareie. Use. Sem enrolação, sem anúncios, sem nada a mais.
+pt-PT|Comando Wi-Fi para Android TV|Instala. Emparelha. Usa. Sem tretas, sem anúncios, sem mais nada.
+pa|Android TV ਲਈ ਵਾਈ-ਫਾਈ ਰਿਮੋਟ|ਇੰਸਟਾਲ ਕਰੋ। ਪੇਅਰ ਕਰੋ। ਵਰਤੋ। ਨਾ ਕੋਈ ਝੰਜਟ, ਨਾ ਇਸ਼ਤਿਹਾਰ, ਨਾ ਕੁਝ ਵਾਧੂ।
+ro|Telecomandă Wi-Fi pentru Android TV|Instalează. Asociază. Folosește. Fără prostii, fără reclame, fără nimic în plus.
+rm|Telecumond Wi-Fi per Android TV|Installar. Colliar. Duvrar. Nagin balurdim, nagina reclama, nagut dapli.
+ru-RU|Пульт для Android TV по Wi-Fi|Установи. Подключи. Пользуйся. Без ерунды, без рекламы, ничего лишнего.
+sr|Wi-Fi даљински управљач за Android TV|Инсталирај. Упари. Користи. Без глупости, без реклама, без ичега сувишног.
+si-LK|Android TV සඳහා Wi-Fi දුරස්ථ පාලකය|ස්ථාපනය කරන්න. යුගල කරන්න. භාවිත කරන්න. කරදර නැහැ, දැන්වීම් නැහැ, අමතර කිසිවක් නැහැ.
+sk|Wi-Fi diaľkový ovládač pre Android TV|Nainštaluj. Spáruj. Používaj. Žiadne nezmysly, žiadne reklamy, nič navyše.
+sl|Daljinski upravljalnik Wi-Fi za Android TV|Namesti. Seznani. Uporabljaj. Brez neumnosti, brez oglasov, nič odvečnega.
+es-419 es-US|Control remoto por Wi-Fi para Android TV|Instala. Vincula. Usa. Sin vueltas, sin anuncios, sin nada de más.
+es-ES|Mando a distancia por Wi-Fi para Android TV|Instala. Empareja. Usa. Sin tonterías, sin anuncios, sin nada más.
+sw|Rimoti ya Wi-Fi ya Android TV|Sakinisha. Oanisha. Tumia. Bila usumbufu, bila matangazo, bila mambo ya ziada.
+sv-SE|Wi-Fi-fjärrkontroll för Android TV|Installera. Parkoppla. Använd. Inget krångel, ingen reklam, inget överflödigt.
+ta-IN|Android TV-க்கான வைஃபை ரிமோட்|நிறுவுங்கள். இணைக்கவும். பயன்படுத்துங்கள். தொந்தரவு இல்லை, விளம்பரம் இல்லை, தேவையற்ற எதுவும் இல்லை.
+te-IN|Android TV కోసం వై-ఫై రిమోట్|ఇన్‌స్టాల్ చేయండి. జత చేయండి. వాడండి. చిక్కులు లేవు, ప్రకటనలు లేవు, అదనంగా ఏమీ లేదు.
+th|รีโมต Wi-Fi สำหรับ Android TV|ติดตั้ง จับคู่ ใช้งาน ไม่มีเรื่องวุ่นวาย ไม่มีโฆษณา ไม่มีอะไรเกินจำเป็น
+tr-TR|Android TV için Wi-Fi kumandası|Yükle. Eşleştir. Kullan. Gereksiz laf yok, reklam yok, fazlalık yok.
+uk|Пульт для Android TV через Wi-Fi|Встанови. Створи пару. Користуйся. Без дурниць, без реклами, нічого зайвого.
+ur|Android TV کے لیے وائی فائی ریموٹ|انسٹال کریں۔ جوڑیں۔ استعمال کریں۔ نہ جھنجھٹ، نہ اشتہار، نہ کچھ اضافی۔
+vi|Điều khiển Android TV qua Wi-Fi|Cài đặt. Ghép nối. Sử dụng. Không rườm rà, không quảng cáo, không gì thừa.
